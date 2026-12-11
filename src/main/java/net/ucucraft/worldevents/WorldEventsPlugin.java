@@ -1,5 +1,9 @@
 package net.ucucraft.worldevents;
 
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import java.time.Instant;
 import java.time.ZoneId;
 import java.util.HashSet;
 import java.util.List;
@@ -28,7 +32,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
 @SuppressWarnings("UnstableApiUsage")
-public final class WorldEventsPlugin extends JavaPlugin {
+public final class WorldEventsPlugin extends JavaPlugin implements Listener {
 
     private final WorldEventRegistry registry = new WorldEventRegistry();
     private final RandomGenerator random = RandomGenerator.getDefault();
@@ -51,6 +55,7 @@ public final class WorldEventsPlugin extends JavaPlugin {
 
         blightService = new BlightService(this, lang, random);
 
+        getServer().getPluginManager().registerEvents(this, this);
         registerEventTypes();
         load();
 
@@ -58,6 +63,16 @@ public final class WorldEventsPlugin extends JavaPlugin {
                 .register(WorldEventsCommand.build(this), "UCUCraft world events", List.of("we", "wevent")));
 
         getServer().getScheduler().runTaskLater(this, () -> blightService.recover(blightBackupDirectories()), 1L);
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent join) {
+        var player = join.getPlayer();
+        getServer().getScheduler().runTask(this, () -> {
+            if (!player.isOnline()) return;
+            var now = Instant.now();
+            for (WorldEvent event : manager.events()) event.notifyJoin(player, now);
+        });
     }
 
     @Override

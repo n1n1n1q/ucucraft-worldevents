@@ -27,6 +27,9 @@ public enum Msg {
     INFO_NO_NEXT_RUN("command.info.no-next-run"),
     INFO_ENDS_IN("command.info.ends-in"),
 
+    JOIN_ACTIVE("event.join-active"),
+    JOIN_TIMED("event.join-timed"),
+
     START_SUCCESS("command.start.success"),
     START_ALREADY_RUNNING("command.start.already-running"),
 

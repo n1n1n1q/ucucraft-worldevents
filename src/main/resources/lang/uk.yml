@@ -7,6 +7,8 @@ state:
   idle: '<gray>неактивна</gray>'
 
 event:
+  join-active: '<gold>Зараз триває · <event></gold>'
+  join-timed: '<gold>Зараз триває · <event></gold> <gray>(<remaining> залишилося)</gray>'
   started: '<gold><event></gold> <yellow>розпочалася!</yellow>'
   stopped: '<gold><event></gold> <yellow>завершилася.</yellow>'
 

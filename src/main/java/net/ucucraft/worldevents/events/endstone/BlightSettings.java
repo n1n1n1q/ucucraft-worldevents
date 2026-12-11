@@ -22,6 +22,7 @@ public record BlightSettings(
         EngineSettings engine,
         BackupSettings backup,
         LootSettings loot,
+        java.util.List<OreDeposits.Budget> ores,
         OutroSettings outro
 ) {
 
@@ -120,7 +121,7 @@ public record BlightSettings(
                 backupSection.getBoolean("quarantine-broken", true));
 
         ConfigurationSection lootSection = section(s, "loot");
-        LootTable table = LootTable.parse(lootSection, logger);
+        LootTable table = lootSection.getBoolean("random-drops", false) ? LootTable.parse(lootSection, logger) : null;
         LootSettings loot = new LootSettings(
                 table,
                 deliveryModeOr(lootSection.getString("deliver", "DROP"), logger),
@@ -140,7 +141,7 @@ public record BlightSettings(
                 durationOr(outroSection.getString("clear-delay"), Duration.ofSeconds(1)),
                 durationOr(outroSection.getString("restore-delay"), Duration.ofSeconds(2)));
 
-        return new BlightSettings(world, region, conversion, engine, backup, loot, outro);
+        return new BlightSettings(world, region, conversion, engine, backup, loot, OreDeposits.budgets(s), outro);
     }
 
     private static ConfigurationSection section(ConfigurationSection parent, String path) {

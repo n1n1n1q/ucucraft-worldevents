@@ -90,7 +90,15 @@ events:
         directory: blight
         restore-mode: ALL
         quarantine-broken: true
+      # Inclusive block counts per event, shared across all core and infected chunks.
+      ores:
+        diamond: [4, 5]
+        gold: [12, 16]
+        iron: [24, 32]
+        redstone: [10, 14]
+        coal: [18, 24]
       loot:
+        random-drops: false         # opt in to the additional per-End-Stone lottery below
         deliver: DROP               # DROP | INVENTORY
         drop-endstone: false
         require-pickaxe: true

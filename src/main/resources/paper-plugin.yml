@@ -1,12 +1,16 @@
 name: UCUCraftWorldEvents
 version: '${version}'
 main: net.ucucraft.worldevents.WorldEventsPlugin
-description: Recurring global world events.
+description: Scheduled world events, active-event login notices, and Enderstone Blight ore deposits on Paper.
 author: UCUCraft
-api-version: '26.2'
+api-version: '26.4'
 
 dependencies:
   server:
+    UcucraftItems:
+      required: false
+      load: BEFORE
+      join-classpath: true
     Countries:
       required: false
       load: BEFORE

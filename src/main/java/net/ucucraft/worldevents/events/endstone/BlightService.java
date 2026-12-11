@@ -65,6 +65,7 @@ public final class BlightService {
 
     private volatile BlightRun activeRun;
     private OutroSequence activeOutro;
+    private final List<org.bukkit.entity.ItemDisplay> oreDisplays = new ArrayList<>();
 
     private World pendingWorld;
     private RegionPlan pendingPlan;
@@ -175,6 +176,14 @@ public final class BlightService {
             chunk.addPluginChunkTicket(plugin);
             ChunkSnapshot snapshot = chunk.getChunkSnapshot(false, false, false);
             Set<Integer> excluded = new HashSet<>();
+            // Preserve previously placed custom ores together with their display entities.
+            for (var entity : chunk.getEntities()) {
+                if (entity instanceof org.bukkit.entity.ItemDisplay
+                        && entity.getScoreboardTags().contains(net.ucucraft.items.api.EnderstoneOres.DISPLAY_TAG)) {
+                    var pos = entity.getLocation();
+                    excluded.add(BackupCodec.packPosition(pos.getBlockX(), pos.getBlockZ(), pos.getBlockY(), minY));
+                }
+            }
             if (settings.conversion().skipBlockEntities()) {
                 for (BlockState state : chunk.getTileEntities(false)) {
                     excluded.add(BackupCodec.packPosition(state.getX() & 0xF, state.getZ() & 0xF, state.getY(), minY));
@@ -204,6 +213,7 @@ public final class BlightService {
                 }
             }
 
+            var oreSites = OreDeposits.sites(backups, random);
             plugin.getServer().getScheduler().runTask(plugin, () -> {
                 if (activeRun != run) {
                     return;
@@ -228,6 +238,7 @@ public final class BlightService {
                         beginRestore(run);
                         return;
                     }
+                    oreDisplays.addAll(OreDeposits.place(plugin, run, oreSites, random));
                     manifest.state = ManifestState.ACTIVE;
                     manifest.save();
                     lang.broadcast(Msg.BLIGHT_ACTIVE, placeholders(displayName, eventId, seedLocation));
@@ -248,6 +259,13 @@ public final class BlightService {
             activeOutro = null;
         }
         mineListener.deactivate();
+        oreDisplays.forEach(org.bukkit.entity.ItemDisplay::remove);
+        oreDisplays.clear();
+        if (reason != StopReason.SHUTDOWN && (run.manifest().state == ManifestState.BACKING_UP
+                || run.manifest().state == ManifestState.CONVERTING)) {
+            run.teardownRequested().set(true);
+            return;
+        }
 
         switch (reason) {
             case FINISHED, COMMAND -> {
@@ -437,6 +455,14 @@ public final class BlightService {
         Set<ChunkCoord> all = new LinkedHashSet<>(plan.core());
         all.addAll(plan.infected().keySet());
         return all;
+    }
+
+    void sendLocation(Player player, String eventId) {
+        BlightRun run = activeRun;
+        if (run == null || !run.eventId().equals(eventId)) return;
+        var seed = run.plan().seed();
+        var location = new Location(run.world(), seed.x() * 16 + 8, 0, seed.z() * 16 + 8);
+        lang.sendRaw(player, Msg.BLIGHT_LOCATION, placeholders(run.displayName(), eventId, location));
     }
 
     private TagResolver[] placeholders(String displayName, String eventId, Location location) {

@@ -7,6 +7,8 @@ state:
   idle: '<gray>idle</gray>'
 
 event:
+  join-active: '<gold>Active now · <event></gold>'
+  join-timed: '<gold>Active now · <event></gold> <gray>(<remaining> remaining)</gray>'
   started: '<gold><event></gold> <yellow>has begun!</yellow>'
   stopped: '<gold><event></gold> <yellow>has ended.</yellow>'
 

@@ -1,5 +1,6 @@
 package net.ucucraft.worldevents.event;
 
+import org.bukkit.entity.Player;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
@@ -157,6 +158,21 @@ public abstract class WorldEvent {
     public Duration duration() {
         return Durations.parseOr(config.getString("duration", "0s"), Duration.ZERO);
     }
+
+    public final void notifyJoin(Player player, Instant now) {
+        if (!running()) return;
+        var end = endsAt();
+        if (end.isEmpty()) {
+            context.lang().send(player, Msg.JOIN_ACTIVE, placeholders());
+        } else {
+            if (!end.get().isAfter(now)) return;
+            context.lang().send(player, Msg.JOIN_TIMED, Placeholder.unparsed("event", displayName()),
+                    Placeholder.unparsed("remaining", Durations.format(Duration.between(now, end.get()))));
+        }
+        sendJoinDetails(player);
+    }
+
+    protected void sendJoinDetails(Player player) { }
 
     public final TagResolver[] placeholders() {
         return new TagResolver[]{

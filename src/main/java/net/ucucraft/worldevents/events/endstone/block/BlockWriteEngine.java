@@ -68,7 +68,7 @@ public final class BlockWriteEngine {
     }
 
     private void start() {
-        if (task != null) {
+        if (task != null || !plugin.isEnabled()) {
             return;
         }
         task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 1L, 1L);

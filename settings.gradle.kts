@@ -3,3 +3,7 @@ plugins {
 }
 
 rootProject.name = "ucucraft-worldevents"
+
+includeBuild("../ucucraft-items")
+
+if (file("../ucucraft-countries").isDirectory) includeBuild("../ucucraft-countries")

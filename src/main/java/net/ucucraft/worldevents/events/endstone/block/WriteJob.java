@@ -88,7 +88,17 @@ public final class WriteJob {
             int localX = (packed >> 20) & 0xF;
             int localZ = (packed >> 16) & 0xF;
             int y = (packed & 0xFFFF) + minY;
-            chunk.getBlock(localX, y, localZ).setBlockData(resolved[dataIndex[cursor]], false);
+            var block = chunk.getBlock(localX, y, localZ);
+            // Players can place a Silk Touch sample while the blight is active or restoring.
+            switch (block.getType()) {
+                case DIAMOND_ORE, IRON_ORE, GOLD_ORE, REDSTONE_ORE, COAL_ORE ->
+                    block.getWorld().getNearbyEntitiesByType(org.bukkit.entity.ItemDisplay.class,
+                            block.getLocation().add(0.5, 0.5, 0.5), 0.1,
+                            display -> display.getScoreboardTags().contains(net.ucucraft.items.api.EnderstoneOres.DISPLAY_TAG))
+                            .forEach(org.bukkit.entity.Entity::remove);
+                default -> { }
+            }
+            block.setBlockData(resolved[dataIndex[cursor]], false);
             cursor++;
             applied++;
         }

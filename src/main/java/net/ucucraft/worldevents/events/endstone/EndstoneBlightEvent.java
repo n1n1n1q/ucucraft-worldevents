@@ -1,5 +1,6 @@
 package net.ucucraft.worldevents.events.endstone;
 
+import org.bukkit.entity.Player;
 import net.ucucraft.worldevents.event.EventTrigger;
 import net.ucucraft.worldevents.event.StopReason;
 import net.ucucraft.worldevents.event.WorldEvent;
@@ -44,6 +45,11 @@ public final class EndstoneBlightEvent extends WorldEvent {
     @Override
     protected void onStart(EventTrigger trigger) {
         service.begin(id(), displayName());
+    }
+
+    @Override
+    protected void sendJoinDetails(Player player) {
+        service.sendLocation(player, id());
     }
 
     @Override
