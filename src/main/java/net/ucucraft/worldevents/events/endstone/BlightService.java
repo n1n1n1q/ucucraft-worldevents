@@ -457,6 +457,14 @@ public final class BlightService {
         return all;
     }
 
+    java.util.List<Location> mapBounds(String eventId) {
+        BlightRun run = activeRun;
+        if (run == null || !run.eventId().equals(eventId)) return java.util.List.of();
+        return java.util.List.of(
+                new Location(run.world(), run.minChunkX() * 16, 0, run.minChunkZ() * 16),
+                new Location(run.world(), (run.maxChunkX() + 1) * 16, 0, (run.maxChunkZ() + 1) * 16));
+    }
+
     void sendLocation(Player player, String eventId) {
         BlightRun run = activeRun;
         if (run == null || !run.eventId().equals(eventId)) return;

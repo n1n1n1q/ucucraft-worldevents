@@ -48,6 +48,11 @@ public final class EndstoneBlightEvent extends WorldEvent {
     }
 
     @Override
+    public java.util.List<org.bukkit.Location> mapBounds() {
+        return running() ? service.mapBounds(id()) : java.util.List.of();
+    }
+
+    @Override
     protected void sendJoinDetails(Player player) {
         service.sendLocation(player, id());
     }

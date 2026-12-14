@@ -112,6 +112,11 @@ public abstract class WorldEvent {
         return state;
     }
 
+    /** Opposite corners of the map overlay in world blocks, or an empty list for server-wide events. */
+    public java.util.List<org.bukkit.Location> mapBounds() {
+        return java.util.List.of();
+    }
+
     public final boolean running() {
         return state == EventState.RUNNING;
     }
