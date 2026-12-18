@@ -1,5 +1,7 @@
 # UCUCraft World Events
 
+> **Archived.** World events and the Enderstone Blight are now part of [UCUCraft Weather](https://github.com/ucucraft/ucucraft-weather#world-events-and-the-enderstone-blight). Remove `UcucraftWorldEvents.jar` from the server; Weather copies `plugins/UcucraftWorldEvents/` to `plugins/UcucraftWeather/world-events/` on its next start. Open testing items moved to Weather issues [#11](https://github.com/ucucraft/ucucraft-weather/issues/11) and [#12](https://github.com/ucucraft/ucucraft-weather/issues/12).
+
 Scheduled world events, active-event login notices, and Enderstone Blight ore deposits on Paper.
 
 Targets Paper 26.4 and Java 25. Build from this checkout with `sh gradlew build`.

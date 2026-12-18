@@ -4,25 +4,8 @@ This file feeds the repo's GitHub issues. Each `###` entry under **Known bugs** 
 
 ## Known bugs
 
-No known bugs. The plugin has no automated tests yet.
+None. This repo is archived: world events now live in [ucucraft-weather](https://github.com/ucucraft/ucucraft-weather/blob/main/TESTING.md).
 
 ## To test
 
-### Scheduling commands · #2
-
-**Kind:** Needs testing · **Environment:** scratch Paper 26.4 server
-
-- [ ] `list`, `info`, `start` with and without a duration, `stop`
-- [ ] `schedule … in <delay>` and `… at <time>`, `cancel`
-- [ ] `time` with manual, periodic, fixed and random, with and without jitter
-- [ ] Schedules survive a restart and `/worldevent reload`
-
-### Enderstone Blight on a real world · #3
-
-**Kind:** Needs testing · **Environment:** scratch server on the Sundered Sea world with Countries, Items, Weather and Dynmap
-
-- [ ] A Blight places the five Enderstone ores and skips claimed land
-- [ ] Progress is broadcast; a player who joins during it gets the notice; the Weather season line shows it nearby
-- [ ] The Dynmap rectangle matches the affected area
-- [ ] After the event, chunks are restored from backup, including chunks that were unloaded; a broken backup is quarantined
-- [ ] Stopping the server mid-Blight and starting again resumes or restores cleanly
+Moved to Weather issues #11 and #12.
