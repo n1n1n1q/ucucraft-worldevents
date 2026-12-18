@@ -31,6 +31,6 @@ With Weather and Dynmap installed, the World events layer shows the bounding rec
 
 ## Messages
 
-Chat messages use the `[Events]` prefix in dark purple (`[Події]` in Ukrainian). Event starts, ends and Blight progress are broadcast in chat, and players who join during an event get a notice. The plugin sends nothing to the action bar, boss bar or titles, and follows the [plugin conventions](https://github.com/n1n1n1q/ucucraft-map/blob/main/CONVENTIONS.md). With Weather installed, a running Blight near a player also appears in the Weather season line. `lang/en.yml` and `lang/uk.yml` hold the text; pick one with `messages.language` in `config.yml`. New keys are added to an existing file on startup and edited values are kept.
+Chat messages use the `[Events]` prefix in dark purple (`[Події]` in Ukrainian). Event starts, ends and Blight progress are broadcast in chat, and players who join during an event get a notice. The plugin sends nothing to the action bar, boss bar or titles, and follows the [plugin conventions](https://github.com/ucucraft/ucucraft-map/blob/main/CONVENTIONS.md). With Weather installed, a running Blight near a player also appears in the Weather season line. `lang/en.yml` and `lang/uk.yml` hold the text; pick one with `messages.language` in `config.yml`. New keys are added to an existing file on startup and edited values are kept.
 
 [Event implementations](src/main/java/net/ucucraft/worldevents/events)
