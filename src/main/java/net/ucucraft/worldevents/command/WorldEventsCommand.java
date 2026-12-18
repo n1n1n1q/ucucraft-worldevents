@@ -19,6 +19,8 @@ public final class WorldEventsCommand {
     public static LiteralCommandNode<CommandSourceStack> build(WorldEventsPlugin plugin) {
         return Commands.literal("worldevent")
                 .requires(source -> source.getSender().hasPermission(CommandSupport.PERMISSION))
+                .executes(context -> help(plugin, context.getSource()))
+                .then(Commands.literal("help").executes(context -> help(plugin, context.getSource())))
                 .then(QueryCommands.list(plugin))
                 .then(QueryCommands.info(plugin))
                 .then(LifecycleCommands.start(plugin))
@@ -28,6 +30,16 @@ public final class WorldEventsCommand {
                 .then(ScheduleCommands.time(plugin))
                 .then(reload(plugin))
                 .build();
+    }
+
+    private static int help(WorldEventsPlugin plugin, CommandSourceStack source) {
+        var sender = source.getSender();
+        plugin.lang().send(sender, Msg.HELP_HEADER);
+        for (Msg line : java.util.List.of(Msg.HELP_LIST, Msg.HELP_INFO, Msg.HELP_START, Msg.HELP_STOP,
+                Msg.HELP_SCHEDULE, Msg.HELP_CANCEL, Msg.HELP_TIME, Msg.HELP_RELOAD)) {
+            plugin.lang().sendRaw(sender, line);
+        }
+        return Command.SINGLE_SUCCESS;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> reload(WorldEventsPlugin plugin) {

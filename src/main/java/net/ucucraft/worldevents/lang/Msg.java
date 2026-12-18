@@ -3,6 +3,15 @@ package net.ucucraft.worldevents.lang;
 public enum Msg {
 
     PREFIX("prefix"),
+    HELP_HEADER("help.header"),
+    HELP_LIST("help.list"),
+    HELP_INFO("help.info"),
+    HELP_START("help.start"),
+    HELP_STOP("help.stop"),
+    HELP_SCHEDULE("help.schedule"),
+    HELP_CANCEL("help.cancel"),
+    HELP_TIME("help.time"),
+    HELP_RELOAD("help.reload"),
 
     STATE_RUNNING("state.running"),
     STATE_IDLE("state.idle"),

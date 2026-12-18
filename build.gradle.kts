@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "net.ucucraft"
-version = "1.3.0"
+version = "0.9.0"
 
 repositories {
     mavenCentral()
@@ -13,12 +13,15 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.4.build.61-alpha")
-    compileOnly("net.ucucraft:UcucraftItems:1.3.0")
+    compileOnly("net.ucucraft:ucucraft-items:0.9.0")
     if (file("../ucucraft-countries").isDirectory) {
-        compileOnly("com.ucucraft:countries:1.3.0")
+        compileOnly("com.ucucraft:ucucraft-countries:0.9.0")
     } else {
-        compileOnly(files("libs/countries-1.3.0.jar"))
+        compileOnly(files("libs/ucucraft-countries-0.9.0.jar"))
     }
+    testImplementation("io.papermc.paper:paper-api:26.4.build.61-alpha")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 java {
@@ -28,6 +31,10 @@ java {
 tasks {
     compileJava {
         options.encoding = "UTF-8"
+    }
+
+    test {
+        useJUnitPlatform()
     }
 
     processResources {

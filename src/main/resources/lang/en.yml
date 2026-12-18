@@ -1,4 +1,15 @@
-prefix: '<gray>[</gray><aqua>WorldEvents</aqua><gray>]</gray> '
+prefix: '<dark_gray>[</dark_gray><dark_purple>Events</dark_purple><dark_gray>]</dark_gray> '
+
+help:
+  header: '<dark_purple>World event commands'
+  list: '<white>/worldevent list</white> <gray>· every event and whether it is running'
+  info: '<white>/worldevent info <event></white> <gray>· schedule and state of one event'
+  start: '<white>/worldevent start <event> [duration]</white> <gray>· start an event now'
+  stop: '<white>/worldevent stop <event></white> <gray>· stop a running event'
+  schedule: '<white>/worldevent schedule <event> in <delay> | at <time></white> <gray>· plan the next run'
+  cancel: '<white>/worldevent cancel <event></white> <gray>· cancel the planned run'
+  time: '<white>/worldevent time <event> manual | periodic <interval> | fixed <times> | random <min> <max></white> <gray>· change how often it runs; add jitter with <white>… jitter</white>'
+  reload: '<white>/worldevent reload</white> <gray>· reload the configuration and language'
 
 never: 'never'
 

@@ -1,8 +1,8 @@
-name: UCUCraftWorldEvents
+name: UcucraftWorldEvents
 version: '${version}'
 main: net.ucucraft.worldevents.WorldEventsPlugin
 description: Scheduled world events, active-event login notices, and Enderstone Blight ore deposits on Paper.
-author: UCUCraft
+author: Ucucraft
 api-version: '26.4'
 
 dependencies:
@@ -16,31 +16,39 @@ dependencies:
       load: BEFORE
 
 permissions:
-  worldevents.command:
-    description: Access to the /worldevent command.
+  ucucraft.worldevents.admin:
+    description: Every /worldevent command.
     default: op
     children:
-      worldevents.command.list: true
-      worldevents.command.info: true
-      worldevents.command.start: true
-      worldevents.command.stop: true
-      worldevents.command.schedule: true
-      worldevents.command.cancel: true
-      worldevents.command.time: true
-      worldevents.command.reload: true
-  worldevents.command.list:
+      ucucraft.worldevents.admin.list: true
+      ucucraft.worldevents.admin.info: true
+      ucucraft.worldevents.admin.start: true
+      ucucraft.worldevents.admin.stop: true
+      ucucraft.worldevents.admin.schedule: true
+      ucucraft.worldevents.admin.cancel: true
+      ucucraft.worldevents.admin.time: true
+      ucucraft.worldevents.admin.reload: true
+  ucucraft.worldevents.admin.list:
+    description: /worldevent list.
     default: op
-  worldevents.command.info:
+  ucucraft.worldevents.admin.info:
+    description: /worldevent info.
     default: op
-  worldevents.command.start:
+  ucucraft.worldevents.admin.start:
+    description: /worldevent start.
     default: op
-  worldevents.command.stop:
+  ucucraft.worldevents.admin.stop:
+    description: /worldevent stop.
     default: op
-  worldevents.command.schedule:
+  ucucraft.worldevents.admin.schedule:
+    description: /worldevent schedule.
     default: op
-  worldevents.command.cancel:
+  ucucraft.worldevents.admin.cancel:
+    description: /worldevent cancel.
     default: op
-  worldevents.command.time:
+  ucucraft.worldevents.admin.time:
+    description: /worldevent time.
     default: op
-  worldevents.command.reload:
+  ucucraft.worldevents.admin.reload:
+    description: /worldevent reload.
     default: op

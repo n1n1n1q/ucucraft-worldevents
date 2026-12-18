@@ -24,7 +24,7 @@ import net.ucucraft.worldevents.util.Durations;
 @SuppressWarnings("UnstableApiUsage")
 final class CommandSupport {
 
-    static final String PERMISSION = "worldevents.command";
+    static final String PERMISSION = "ucucraft.worldevents.admin";
 
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 

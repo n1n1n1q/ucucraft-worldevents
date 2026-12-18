@@ -16,7 +16,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 /**
  * Loads {@code lang/<language>.yml} and renders messages through MiniMessage.
- * Missing keys fall back to the bundled English file.
+ * Missing keys fall back to the bundled English file and are added to the server copy.
  */
 public final class LangManager {
 
@@ -47,6 +47,7 @@ public final class LangManager {
             file = new File(plugin.getDataFolder(), "lang/" + DEFAULT_LANGUAGE + ".yml");
         }
         this.messages = YamlConfiguration.loadConfiguration(file);
+        addMissingKeys(file, file.getName().replace(".yml", ""));
         this.prefix = miniMessage.deserialize(raw(Msg.PREFIX));
     }
 
@@ -74,6 +75,19 @@ public final class LangManager {
 
     public void broadcast(Msg msg, TagResolver... resolvers) {
         Bukkit.getServer().sendMessage(prefixed(msg, resolvers));
+    }
+
+    /** Adds keys that the bundled copy has and the server copy lacks; edited values are kept. */
+    private void addMissingKeys(File file, String language) {
+        YamlConfiguration source = bundled(language);
+        if (source.getKeys(true).isEmpty()) return;
+        messages.setDefaults(source);
+        messages.options().copyDefaults(true);
+        try {
+            messages.save(file);
+        } catch (java.io.IOException e) {
+            plugin.getLogger().warning("Could not update " + file + ": " + e.getMessage());
+        }
     }
 
     private void saveDefaults() {
