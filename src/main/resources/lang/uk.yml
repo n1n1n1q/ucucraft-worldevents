@@ -1,4 +1,15 @@
-prefix: '<gray>[</gray><aqua>WorldEvents</aqua><gray>]</gray> '
+prefix: '<dark_gray>[</dark_gray><dark_purple>Події</dark_purple><dark_gray>]</dark_gray> '
+
+help:
+  header: '<dark_purple>Команди світових подій'
+  list: '<white>/worldevent list</white> <gray>· усі події та чи йдуть вони зараз'
+  info: '<white>/worldevent info <подія></white> <gray>· розклад і стан однієї події'
+  start: '<white>/worldevent start <подія> [тривалість]</white> <gray>· почати подію зараз'
+  stop: '<white>/worldevent stop <подія></white> <gray>· зупинити подію'
+  schedule: '<white>/worldevent schedule <подія> in <затримка> | at <час></white> <gray>· запланувати наступний запуск'
+  cancel: '<white>/worldevent cancel <подія></white> <gray>· скасувати запланований запуск'
+  time: '<white>/worldevent time <подія> manual | periodic <інтервал> | fixed <часи> | random <мін> <макс></white> <gray>· як часто подія відбувається; розкид — <white>… jitter</white>'
+  reload: '<white>/worldevent reload</white> <gray>· перезавантажити конфігурацію й мову'
 
 never: 'ніколи'
 

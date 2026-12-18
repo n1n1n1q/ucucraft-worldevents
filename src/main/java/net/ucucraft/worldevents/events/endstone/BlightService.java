@@ -46,7 +46,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * Plugin-lifetime owner of every blight run. Not per-event state: {@code /we reload} rebuilds the
+ * Plugin-lifetime owner of every blight run. Not per-event state: {@code /worldevent reload} rebuilds the
  * {@link net.ucucraft.worldevents.event.WorldEventManager}'s events, but a half-converted world still
  * needs an owner afterwards, so this service, its write engine and its listener all outlive reloads.
  * Only one run is ever active at a time, enforced by {@link #busy()}.

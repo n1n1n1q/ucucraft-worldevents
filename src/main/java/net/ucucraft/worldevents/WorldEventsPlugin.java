@@ -60,7 +60,7 @@ public final class WorldEventsPlugin extends JavaPlugin implements Listener {
         load();
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> event.registrar()
-                .register(WorldEventsCommand.build(this), "UCUCraft world events", List.of("we", "wevent")));
+                .register(WorldEventsCommand.build(this), "UCUCraft world events", List.of("wevent")));
 
         getServer().getScheduler().runTaskLater(this, () -> blightService.recover(blightBackupDirectories()), 1L);
     }

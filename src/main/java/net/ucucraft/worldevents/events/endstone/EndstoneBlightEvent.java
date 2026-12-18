@@ -10,7 +10,7 @@ import org.bukkit.configuration.ConfigurationSection;
 
 /**
  * Thin dispatcher: all the state and logic live in {@link BlightService}, which is shared and
- * plugin-lifetime, so a {@code /we reload} rebuilding this instance never orphans an in-progress run.
+ * plugin-lifetime, so a {@code /worldevent reload} rebuilding this instance never orphans an in-progress run.
  */
 public final class EndstoneBlightEvent extends WorldEvent {
 
